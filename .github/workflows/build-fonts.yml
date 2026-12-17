@@ -37,6 +37,7 @@ jobs:
           import shutil
           import subprocess
           import tempfile
+          from xml.etree import ElementTree as ET
           from pathlib import Path
 
           import glyphsLib
@@ -60,7 +61,17 @@ jobs:
               ['git', 'log', '-1', '--format=%ct', '--', str(source)], text=True
           ).strip()
           with tempfile.TemporaryDirectory() as tmp:
-              subprocess.run([*args, '--output-dir', tmp], check=True)
+              # Supply the five mark categories missing from glyphsLib's data.
+              marks = {0x1E6E3, 0x1E6E6, 0x1E6EE, 0x1E6EF, 0x1E6F5}
+              data = ET.Element('glyphData')
+              for glyph in font.glyphs:
+                  if glyph.unicode and int(glyph.unicode, 16) in marks:
+                      ET.SubElement(data, 'glyph', name=glyph.name, unicode=glyph.unicode,
+                                    category='Mark', subCategory='Nonspacing',
+                                    production='u' + glyph.unicode)
+              xml = Path(tmp) / 'TaiYoMarks.xml'
+              ET.ElementTree(data).write(xml, encoding='utf-8', xml_declaration=True)
+              subprocess.run([*args, '--glyph-data', str(xml), '--output-dir', tmp], check=True)
               for ext, table in [('ttf', 'glyf'), ('otf', 'CFF ')]:
                   files = sorted(Path(tmp).glob(f'*.{ext}'))
                   if not files:
@@ -71,6 +82,23 @@ jobs:
                       with TTFont(path) as binary:
                           if table not in binary or not binary.getBestCmap():
                               raise SystemExit(f'Invalid font: {path.name}')
+                          cmap = binary.getBestCmap()
+                          classes = binary['GDEF'].table.GlyphClassDef.classDefs
+                          if any(classes.get(cmap.get(cp)) != 3 for cp in marks):
+                              raise SystemExit(f'Missing Tai Yo mark class in {path.name}')
+                          # SIGN OM has no attachment anchor in the source.
+                          expected = {(cmap[base], cmap[mark]) for base in range(0x1E6C0, 0x1E6DF)
+                                      for mark in marks - {0x1E6F5}}
+                          for lookup in binary['GPOS'].table.LookupList.Lookup:
+                              if lookup.LookupType != 4:
+                                  continue
+                              for sub in lookup.SubTable:
+                                  for mark, rec in zip(sub.MarkCoverage.glyphs, sub.MarkArray.MarkRecord):
+                                      for base, row in zip(sub.BaseCoverage.glyphs, sub.BaseArray.BaseRecord):
+                                          if row.BaseAnchor[rec.Class] is not None:
+                                              expected.discard((base, mark))
+                          if expected:
+                              raise SystemExit(f'{path.name}: missing {len(expected)} Tai Yo attachments')
                       shutil.copyfile(path, dest / path.name)
 
       - name: Commit changed binaries
