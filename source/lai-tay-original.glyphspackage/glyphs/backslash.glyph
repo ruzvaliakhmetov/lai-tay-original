@@ -1,0 +1,21 @@
+{
+glyphname = backslash;
+layers = (
+{
+layerId = m01;
+shapes = (
+{
+closed = 1;
+nodes = (
+(589.824,-247.808,l),
+(118.784,1556.48,l),
+(0,1556.48,l),
+(468.992,-247.808,l)
+);
+}
+);
+width = 589.824;
+}
+);
+unicode = 92;
+}

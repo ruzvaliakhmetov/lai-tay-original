@@ -1,0 +1,87 @@
+name: Build static fonts
+
+on:
+  push:
+    paths:
+      - 'source/**/*.glyphspackage/**'
+      - '.github/workflows/build-fonts.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    if: github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    concurrency:
+      group: build-static-fonts
+      cancel-in-progress: true
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+
+      - name: Install fontmake
+        run: python -m pip install fontmake==3.12.2
+
+      - name: Build and verify static exports
+        shell: python
+        run: |
+          import os
+          import shutil
+          import subprocess
+          import tempfile
+          from pathlib import Path
+
+          import glyphsLib
+          from fontTools.ttLib import TTFont
+          from glyphsLib.classes import InstanceType
+
+          sources = [p.parent for p in Path('source').rglob('*.glyphspackage/fontinfo.plist')]
+          if len(sources) != 1:
+              raise SystemExit(f'Expected one .glyphspackage in source/, found {sources}')
+          source = sources[0]
+          font = glyphsLib.load(source)
+          args = ['fontmake', '-g', str(source), '-o', 'ttf', 'otf',
+                  '--master-dir', '{tmp}', '--instance-dir', '{tmp}']
+          if any(i.active and i.type == InstanceType.SINGLE for i in font.instances):
+              args.append('-i')
+          elif font.instances or len(font.masters) != 1:
+              raise SystemExit('Enable at least one static export in Glyphs.')
+
+          # Keep timestamps stable when rebuilding the same source.
+          os.environ['SOURCE_DATE_EPOCH'] = subprocess.check_output(
+              ['git', 'log', '-1', '--format=%ct', '--', str(source)], text=True
+          ).strip()
+          with tempfile.TemporaryDirectory() as tmp:
+              subprocess.run([*args, '--output-dir', tmp], check=True)
+              for ext, table in [('ttf', 'glyf'), ('otf', 'CFF ')]:
+                  files = sorted(Path(tmp).glob(f'*.{ext}'))
+                  if not files:
+                      raise SystemExit(f'No {ext} files produced.')
+                  dest = Path('fonts') / ext
+                  dest.mkdir(parents=True, exist_ok=True)
+                  for path in files:
+                      with TTFont(path) as binary:
+                          if table not in binary or not binary.getBestCmap():
+                              raise SystemExit(f'Invalid font: {path.name}')
+                      shutil.copyfile(path, dest / path.name)
+
+      - name: Commit changed binaries
+        shell: bash
+        run: |
+          git add -f -- fonts/ttf/*.ttf fonts/otf/*.otf
+          if git diff --cached --quiet; then
+            echo "Fonts are up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Rebuild TTF and OTF fonts"
+          git push origin "HEAD:$GITHUB_REF"

@@ -1,0 +1,12 @@
+Lai Tay Original — Authors and Contributors
+
+Original Tai Yo glyph design:
+Nguyen Viet Khoi
+Sam Cong Danh
+
+Latin glyph design (Noto Serif):
+The Noto Project Authors
+https://github.com/notofonts/latin-greek-cyrillic
+
+Font engineering and project maintenance:
+Ruz Valiakhmetov

@@ -1,0 +1,39 @@
+FONTLOG for Lai Tay Original
+
+Basic Font Information
+
+Lai Tay Original is based on the original Tai Yo glyphs designed by
+Nguyen Viet Khoi and Sam Cong Danh for the Tai Yo Unicode proposal.
+The original font was provided directly by Nguyen Viet Khoi.
+
+The project aims to preserve the original glyph designs and make them
+available as an independent open-source font. Changes are limited to
+technical corrections and improvements to font functionality wherever
+possible.
+
+Latin glyphs are derived from Noto Serif.
+
+The font is licensed under the SIL Open Font License, Version 1.1.
+
+Change Log
+
+Initial commit (2026)
+- Imported the Unicode-encoded Tai Yo glyphs from the original font.
+- Established Lai Tay Original as an independent font family.
+- Added Latin glyphs from Noto Serif.
+- Prepared editable Glyphs sources and project documentation.
+
+The initial commit is limited to Unicode-encoded Tai Yo glyphs.
+Additional unencoded Tai Yo glyphs and the original Tai Yo OpenType
+layout rules are not included at this stage and are planned for later
+development.
+
+Acknowledgements
+
+Nguyen Viet Khoi — Original Tai Yo glyph design
+Sam Cong Danh — Original Tai Yo glyph design
+The Noto Project Authors — Latin glyph design
+Ruz Valiakhmetov — Font engineering and project maintenance
+
+Noto Serif source:
+https://github.com/notofonts/latin-greek-cyrillic

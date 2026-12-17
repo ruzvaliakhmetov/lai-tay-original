@@ -1,0 +1,21 @@
+{
+glyphname = underscore;
+layers = (
+{
+layerId = m01;
+shapes = (
+{
+closed = 1;
+nodes = (
+(950.272,-290.816,l),
+(950.272,-169.984,l),
+(-10.24,-169.984,l),
+(-10.24,-290.816,l)
+);
+}
+);
+width = 940.032;
+}
+);
+unicode = 95;
+}

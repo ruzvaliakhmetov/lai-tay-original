@@ -1,0 +1,199 @@
+{
+.appVersion = "3436";
+.formatVersion = 3;
+customParameters = (
+{
+name = "Use Typo Metrics";
+value = 1;
+}
+);
+date = "2026-12-17 14:28:05 +0000";
+familyName = "Lai Tay Original";
+featurePrefixes = (
+{
+automatic = 1;
+code = "languagesystem DFLT dflt;
+";
+name = Languagesystems;
+}
+);
+fontMaster = (
+{
+customParameters = (
+{
+name = typoAscender;
+value = 2140;
+},
+{
+name = typoDescender;
+value = -500;
+},
+{
+name = typoLineGap;
+value = 0;
+},
+{
+name = hheaAscender;
+value = 2140;
+},
+{
+name = hheaDescender;
+value = -500;
+},
+{
+name = hheaLineGap;
+value = 0;
+},
+{
+name = winAscent;
+value = 2310;
+},
+{
+name = winDescent;
+value = 500;
+}
+);
+id = m01;
+metricValues = (
+{
+pos = 1593;
+},
+{
+pos = 1365;
+},
+{
+pos = 956;
+},
+{
+},
+{
+pos = -455;
+},
+{
+}
+);
+name = Regular;
+}
+);
+instances = (
+{
+customParameters = (
+{
+name = typoAscender;
+value = 2140;
+},
+{
+name = typoDescender;
+value = -500;
+},
+{
+name = typoLineGap;
+value = 0;
+},
+{
+name = hheaAscender;
+value = 2140;
+},
+{
+name = hheaDescender;
+value = -500;
+},
+{
+name = hheaLineGap;
+value = 0;
+},
+{
+name = winAscent;
+value = 2310;
+},
+{
+name = winDescent;
+value = 500;
+},
+{
+name = "Use Typo Metrics";
+value = 1;
+}
+);
+instanceInterpolations = {
+m01 = 1;
+};
+name = Regular;
+}
+);
+metrics = (
+{
+type = ascender;
+},
+{
+type = "cap height";
+},
+{
+type = "x-height";
+},
+{
+type = baseline;
+},
+{
+type = descender;
+},
+{
+type = "italic angle";
+}
+);
+properties = (
+{
+key = copyrights;
+values = (
+{
+language = ENG;
+value = "Copyright Linguaevum, Sam Cong Danh.
+Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic).";
+}
+);
+},
+{
+key = descriptions;
+values = (
+{
+language = dflt;
+value = "Lai Tay Original preserves the original Tai Yo glyph designs created by Nguyen Viet Khoi and Sam Cong Danh for the Unicode proposal, with technical improvements for Unicode compliance and font functionality. Latin glyphs are derived from Noto Serif.";
+}
+);
+},
+{
+key = designers;
+values = (
+{
+language = ENG;
+value = "Nguyen Viet Khoi, Sam Cong Danh";
+}
+);
+},
+{
+key = licenses;
+values = (
+{
+language = dflt;
+value = "This Font Software is licensed under the SIL Open Font License, Version 1.1.";
+}
+);
+},
+{
+key = manufacturers;
+values = (
+{
+language = ENG;
+value = "Ruz Valiakhmetov";
+}
+);
+},
+{
+key = manufacturerURL;
+value = "https://github.com/ruzvaliakhmetov/";
+}
+);
+unitsPerEm = 2048;
+versionMajor = 1;
+versionMinor = 6;
+}

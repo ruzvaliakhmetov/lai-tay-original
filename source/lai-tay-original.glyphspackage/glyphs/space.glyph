@@ -1,0 +1,10 @@
+{
+glyphname = space;
+layers = (
+{
+layerId = m01;
+width = 532.48;
+}
+);
+unicode = 32;
+}
